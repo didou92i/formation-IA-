@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formation IA - Laboratoire Prompting Métiers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            primary: { 50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca', 800: '#3730a3', 900: '#312e81' }
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-indigo-900 text-white">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-72 h-72 bg-white rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-400 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 py-16 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-6">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Laboratoire Prompting Métiers
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">Ateliers Pratiques</h1>
+      <p class="text-lg text-indigo-200 max-w-2xl mx-auto mb-8">Mettez en pratique vos compétences en prompting à travers 3 ateliers interactifs conçus pour les métiers de la fonction publique.</p>
+
+      <!-- Global Stats -->
+      <div class="flex flex-wrap justify-center gap-6" id="global-stats">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl px-6 py-3 text-center">
+          <div class="text-2xl font-bold" id="total-score">0</div>
+          <div class="text-xs text-indigo-300 uppercase tracking-wide">Points Total</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl px-6 py-3 text-center">
+          <div class="text-2xl font-bold" id="badges-count">0</div>
+          <div class="text-xs text-indigo-300 uppercase tracking-wide">Badges</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl px-6 py-3 text-center">
+          <div class="text-2xl font-bold" id="global-progress">0%</div>
+          <div class="text-xs text-indigo-300 uppercase tracking-wide">Progression</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshops Grid -->
+  <section class="max-w-7xl mx-auto px-4 -mt-8 pb-16">
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Atelier 1 -->
+      <a href="atelier-1-prompt-architect/index.html" class="workshop-card bg-white rounded-2xl shadow-lg overflow-hidden group block">
+        <div class="h-2 bg-gradient-to-r from-blue-500 to-cyan-400"></div>
+        <div class="p-6">
+          <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">ATELIER 1</span>
+            <span class="text-xs text-gray-400">~20 min</span>
+          </div>
+          <h2 class="text-xl font-bold text-gray-900 mb-2">L'Architecte du Prompt</h2>
+          <p class="text-sm text-gray-500 mb-4">Assemblez des prompts efficaces par glisser-déposer. Maîtrisez la structure : rôle, contexte, instruction, format.</p>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-500" id="progress-w1" style="width: 0%"></div>
+            </div>
+            <span class="text-xs font-semibold text-gray-500" id="progress-w1-text">0%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-gray-400" id="score-w1">0 pts</span>
+            <span class="text-sm font-semibold text-blue-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Commencer <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Atelier 2 -->
+      <a href="atelier-2-prompt-debugger/index.html" class="workshop-card bg-white rounded-2xl shadow-lg overflow-hidden group block">
+        <div class="h-2 bg-gradient-to-r from-amber-500 to-orange-400"></div>
+        <div class="p-6">
+          <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">ATELIER 2</span>
+            <span class="text-xs text-gray-400">~25 min</span>
+          </div>
+          <h2 class="text-xl font-bold text-gray-900 mb-2">Le Débogueur de Prompts</h2>
+          <p class="text-sm text-gray-500 mb-4">Diagnostiquez et corrigez des prompts défaillants. Développez votre esprit critique face aux erreurs de prompting.</p>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-orange-400 rounded-full transition-all duration-500" id="progress-w2" style="width: 0%"></div>
+            </div>
+            <span class="text-xs font-semibold text-gray-500" id="progress-w2-text">0%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-gray-400" id="score-w2">0 pts</span>
+            <span class="text-sm font-semibold text-amber-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Commencer <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Atelier 3 -->
+      <a href="atelier-3-prompt-strategist/index.html" class="workshop-card bg-white rounded-2xl shadow-lg overflow-hidden group block">
+        <div class="h-2 bg-gradient-to-r from-purple-500 to-pink-400"></div>
+        <div class="p-6">
+          <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+            <svg class="w-7 h-7 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/><path d="M8 12h8"/></svg>
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">ATELIER 3</span>
+            <span class="text-xs text-gray-400">~30 min</span>
+          </div>
+          <h2 class="text-xl font-bold text-gray-900 mb-2">Le Stratège du Prompt</h2>
+          <p class="text-sm text-gray-500 mb-4">Pilotez des missions complexes en chaînant des prompts. Maîtrisez la décomposition et l'itération stratégique.</p>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="flex-1 bg-gray-100 rounded-full h-2 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-purple-500 to-pink-400 rounded-full transition-all duration-500" id="progress-w3" style="width: 0%"></div>
+            </div>
+            <span class="text-xs font-semibold text-gray-500" id="progress-w3-text">0%</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-gray-400" id="score-w3">0 pts</span>
+            <span class="text-sm font-semibold text-purple-600 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+              Commencer <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Badges Section -->
+  <section class="max-w-7xl mx-auto px-4 pb-16">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Vos Badges</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-4" id="badges-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Reset -->
+  <section class="max-w-7xl mx-auto px-4 pb-16 text-center">
+    <button onclick="resetProgress()" class="text-sm text-gray-400 hover:text-red-500 transition-colors underline">Réinitialiser ma progression</button>
+  </section>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Update stats
+    document.getElementById('total-score').textContent = Scoring.getTotalScore();
+    document.getElementById('badges-count').textContent = Badges.getEarned().length;
+    document.getElementById('global-progress').textContent = Progress.getGlobalPercentage() + '%';
+
+    // Update workshop cards
+    for (let i = 1; i <= 3; i++) {
+      const p = Progress.getWorkshopProgress(i);
+      const s = Scoring.getWorkshopScore(i);
+      const progressBar = document.getElementById(`progress-w${i}`);
+      const progressText = document.getElementById(`progress-w${i}-text`);
+      const scoreText = document.getElementById(`score-w${i}`);
+
+      if (progressBar) progressBar.style.width = (p.percentage || 0) + '%';
+      if (progressText) progressText.textContent = (p.percentage || 0) + '%';
+      if (scoreText) scoreText.textContent = s + ' pts';
+
+      // Update CTA text
+      const card = progressBar?.closest('.workshop-card');
+      const cta = card?.querySelector('.text-blue-600, .text-amber-600, .text-purple-600');
+      if (cta && p.percentage > 0 && p.percentage < 100) {
+        cta.innerHTML = 'Reprendre <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      } else if (cta && p.percentage >= 100) {
+        cta.innerHTML = 'Revoir <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      }
+    }
+
+    // Render badges
+    const badgesGrid = document.getElementById('badges-grid');
+    const earned = Badges.getEarned();
+    Object.entries(Badges.definitions).forEach(([id, badge]) => {
+      const isEarned = earned.includes(id);
+      badgesGrid.innerHTML += `
+        <div class="flex flex-col items-center gap-2 p-3 rounded-xl ${isEarned ? 'bg-white shadow-md' : 'bg-gray-100 opacity-50'}">
+          <span class="text-3xl ${isEarned ? '' : 'grayscale'}">${badge.icon}</span>
+          <span class="text-xs font-semibold text-center ${isEarned ? 'text-gray-800' : 'text-gray-400'}">${badge.name}</span>
+        </div>
+      `;
+    });
+
+    function resetProgress() {
+      if (confirm('Voulez-vous vraiment réinitialiser toute votre progression ?')) {
+        Storage.resetAll();
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>

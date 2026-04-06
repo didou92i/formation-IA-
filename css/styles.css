@@ -1,0 +1,339 @@
+/* ============================================
+   Formation IA - Ateliers Pratiques
+   Custom Styles (complément Tailwind)
+   ============================================ */
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes progress-fill {
+  from { width: 0; }
+}
+
+/* --- Utility Classes --- */
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.4s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-progress-fill {
+  animation: progress-fill 0.8s ease-out forwards;
+}
+
+/* --- Drag & Drop --- */
+.draggable-block {
+  cursor: grab;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  user-select: none;
+}
+
+.draggable-block:active {
+  cursor: grabbing;
+}
+
+.draggable-block.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.drop-zone {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  min-height: 60px;
+}
+
+.drop-zone.drag-over {
+  background-color: rgba(99, 102, 241, 0.1);
+  border-color: #6366f1;
+  transform: scale(1.02);
+}
+
+.drop-zone .draggable-block {
+  animation: bounce-in 0.3s ease-out;
+}
+
+/* --- Quality Meter --- */
+.quality-meter {
+  height: 8px;
+  border-radius: 9999px;
+  background: #e5e7eb;
+  overflow: hidden;
+  position: relative;
+}
+
+.quality-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+.quality-meter-fill.level-low { background: linear-gradient(90deg, #ef4444, #f59e0b); }
+.quality-meter-fill.level-medium { background: linear-gradient(90deg, #f59e0b, #eab308); }
+.quality-meter-fill.level-good { background: linear-gradient(90deg, #eab308, #22c55e); }
+.quality-meter-fill.level-excellent { background: linear-gradient(90deg, #22c55e, #10b981); }
+
+/* --- Bug Tags --- */
+.bug-tag {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.bug-tag:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.bug-tag.selected {
+  transform: scale(1.05);
+}
+
+.bug-tag.correct {
+  background-color: #10b981 !important;
+  border-color: #059669 !important;
+  color: white !important;
+}
+
+.bug-tag.incorrect {
+  background-color: #ef4444 !important;
+  border-color: #dc2626 !important;
+  color: white !important;
+  animation: shake 0.4s ease-in-out;
+}
+
+/* --- Pipeline (Atelier 3) --- */
+.pipeline-node {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.pipeline-node:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.pipeline-node.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pipeline-node.active {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5);
+}
+
+.pipeline-node.completed-high {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.3);
+}
+
+.pipeline-node.completed-medium {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+}
+
+.pipeline-node.completed-low {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3);
+}
+
+.pipeline-connector {
+  height: 3px;
+  background: #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.pipeline-connector.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  animation: progress-fill 0.6s ease-out forwards;
+}
+
+/* --- Toast Notifications --- */
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  animation: slideInRight 0.3s ease-out;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.hiding {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* --- Confetti --- */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  z-index: 9998;
+  animation: confetti-fall 3s linear forwards;
+}
+
+/* --- Radar Chart (CSS) --- */
+.radar-chart {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.radar-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+}
+
+.radar-label {
+  position: absolute;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+/* --- Timer --- */
+.timer-ring {
+  transition: stroke-dashoffset 1s linear;
+}
+
+/* --- Modal --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  animation: slideInUp 0.3s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* --- Card Hover Effects --- */
+.workshop-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.workshop-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .radar-chart {
+    width: 200px;
+    height: 200px;
+  }
+
+  .pipeline-connector {
+    height: 30px;
+    width: 3px;
+  }
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
